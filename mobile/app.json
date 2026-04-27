@@ -1,0 +1,64 @@
+{
+  "expo": {
+    "name": "Aelora Mind",
+    "slug": "aeloramind",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "aeloramind",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#1B1140"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.aelora.mind",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Aelora Mind uses your microphone for voice journaling."
+      }
+    },
+    "android": {
+      "package": "com.aelora.mind",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#1B1140"
+      },
+      "permissions": [
+        "RECORD_AUDIO",
+        "VIBRATE"
+      ],
+      "softwareKeyboardLayoutMode": "pan",
+      "edgeToEdgeEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-notifications",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#1B1140"
+        }
+      ]
+    ],
+    "extra": {
+      "apiUrl": "http://192.168.18.179:4000/api/v1",
+      "wsUrl": "http://192.168.18.179:4000",
+      "eas": {
+        "projectId": "cfb22769-a0ca-4a34-a14e-ae711503e157"
+      }
+    },
+    "owner": "abdullahaltaf2003s-organization"
+  }
+}
