@@ -63,7 +63,7 @@ services:
       - key: JWT_REFRESH_TTL
         value: 30d
       - key: ENCRYPTION_KEY
-        sync: false        # will prompt — must be 64 hex chars
+        generateValue: true   # Render auto-generates; encryption.service.ts hashes to 32 bytes
       - key: AI_SERVICE_URL
         fromService:
           type: web

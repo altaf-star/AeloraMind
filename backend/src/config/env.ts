@@ -16,9 +16,9 @@ const schema = z.object({
   JWT_ACCESS_TTL: z.string().default("15m"),
   JWT_REFRESH_TTL: z.string().default("30d"),
 
-  ENCRYPTION_KEY: z
-    .string()
-    .regex(/^[0-9a-fA-F]{64}$/, "ENCRYPTION_KEY must be 64 hex chars (32 bytes)"),
+  // Either a 64-char hex string (used as raw 32 bytes) or any string ≥ 16
+  // chars (SHA-256 hashed to 32 bytes by encryption.service.ts).
+  ENCRYPTION_KEY: z.string().min(16, "ENCRYPTION_KEY must be at least 16 chars"),
 
   AI_SERVICE_URL: z.string().url().default("http://localhost:8000"),
   AI_SERVICE_TIMEOUT_MS: z.coerce.number().default(15000),
