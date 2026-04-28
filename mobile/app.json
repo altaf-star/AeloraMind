@@ -55,8 +55,8 @@
       ]
     ],
     "extra": {
-      "apiUrl": "http://192.168.18.179:4000/api/v1",
-      "wsUrl": "http://192.168.18.179:4000",
+      "apiUrl": "https://aelora-backend.onrender.com/api/v1",
+      "wsUrl": "https://aelora-backend.onrender.com",
       "eas": {
         "projectId": "cfb22769-a0ca-4a34-a14e-ae711503e157"
       }
