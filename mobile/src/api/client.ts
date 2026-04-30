@@ -8,7 +8,10 @@ interface RetryConfig extends InternalAxiosRequestConfig {
 
 export const api = axios.create({
   baseURL: API_URL,
-  timeout: 20_000,
+  // 45s is generous: covers Render free-tier cold starts (~30s) without
+  // letting genuinely-stuck requests hang too long. Drop to 15s once the
+  // backend is on a paid plan and never sleeps.
+  timeout: 45_000,
   headers: { "Content-Type": "application/json" },
 });
 

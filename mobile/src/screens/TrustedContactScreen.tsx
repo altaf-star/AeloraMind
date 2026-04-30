@@ -16,12 +16,10 @@ const REACH_OUT_MESSAGE =
 const cleanPhone = (raw: string) => raw.replace(/[^0-9+]/g, "");
 
 async function openOrAlert(url: string, fallback: string) {
+  // Don't `canOpenURL`-check on Android: standalone APKs can't see app
+  // packages they haven't declared in <queries>, so the check returns
+  // false even when the target app is installed. Just try to open.
   try {
-    const supported = await Linking.canOpenURL(url);
-    if (!supported) {
-      Alert.alert("Can't open", fallback);
-      return;
-    }
     await Linking.openURL(url);
   } catch {
     Alert.alert("Can't open", fallback);
